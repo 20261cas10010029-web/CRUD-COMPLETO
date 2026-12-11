@@ -1,0 +1,74 @@
+<!DOCTYPE html> <!-- avisa que é HTML5 -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> <!-- pros acentos aparecerem certo -->
+  <!-- faz a página se ajustar à largura do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Consultas</title> <!-- nome na aba -->
+  <link rel="stylesheet" href="style.css"> <!-- liga o CSS -->
+</head>
+<body>
+  <!-- topo da página -->
+  <header>
+    <h1>Controle de Consultas</h1>
+    <p>Agende, edite e acompanhe os atendimentos</p>
+  </header>
+
+  <!-- conteúdo principal -->
+  <main>
+    <!-- primeira parte: o formulário -->
+    <section>
+      <h2 id="titulo-form">Nova consulta</h2>
+      <form id="form">
+        <!-- campo escondido: só tem valor quando estamos editando -->
+        <input type="hidden" id="id">
+
+        <!-- required = obrigatório, minlength = mínimo de letras -->
+        <label>Paciente <input type="text" id="nome" required minlength="3"></label>
+        <!-- type="email" exige um formato de e-mail -->
+        <label>E-mail <input type="email" id="email" required></label>
+        <!-- só aceita número de 0 a 120 -->
+        <label>Idade <input type="number" id="idade" required min="0" max="120"></label>
+        <label>Especialidade
+          <select id="especialidade" required>
+            <option value="">Selecione</option> <!-- vazio não passa no required -->
+            <option>Clínico geral</option>
+            <option>Pediatria</option>
+            <option>Cardiologia</option>
+            <option>Dermatologia</option>
+          </select>
+        </label>
+        <label>Data e horário <input type="datetime-local" id="data" required></label>
+        <label>Status
+          <select id="status">
+            <option>Agendada</option>
+            <option>Realizada</option>
+            <option>Cancelada</option>
+          </select>
+        </label>
+        <!-- pattern: 5 números, traço opcional, 3 números -->
+        <label>CEP <input type="text" id="cep" pattern="\d{5}-?\d{3}" placeholder="00000-000"></label>
+        <label>Endereço <input type="text" id="endereco"></label>
+
+        <div class="botoes">
+          <button type="submit" id="btn-salvar">Salvar</button> <!-- envia o form -->
+          <!-- type="button" não envia; começa escondido -->
+          <button type="button" id="btn-cancelar" class="escondido">Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- segunda parte: a listagem -->
+    <section>
+      <h2>Consultas cadastradas</h2>
+      <input type="search" id="busca" placeholder="Buscar pelo nome do paciente">
+      <p id="resumo"></p> <!-- o JS escreve os totais aqui -->
+      <div id="lista"></div> <!-- o JS cria os cards aqui -->
+    </section>
+  </main>
+
+  <footer>Desenvolvimento Web I</footer>
+  <!-- fica no final pra os elementos já existirem quando o JS rodar -->
+  <script src="script.js"></script>
+</body>
+</html>

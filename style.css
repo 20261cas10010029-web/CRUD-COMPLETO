@@ -1,0 +1,40 @@
+/* * = todos os elementos. Zera os espaços padrão do navegador,
+   e o border-box faz o padding não aumentar o tamanho das caixas */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* fonte, cor de fundo e cor do texto da página */
+body { font-family: system-ui, sans-serif; background: #eef4f4; color: #17333a; }
+
+/* topo e rodapé com o mesmo visual */
+header, footer { background: #12606b; color: white; text-align: center; padding: 1.2rem; }
+
+/* limita a largura e centraliza (margin auto) */
+main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+/* cada seção vira uma caixa branca */
+section { background: white; padding: 1.2rem; margin-bottom: 1rem; border-radius: 8px; }
+h2 { margin-bottom: 1rem; }
+
+/* Grid: cria quantas colunas de pelo menos 240px couberem */
+form, #lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+
+/* Flexbox em coluna: o texto fica em cima do campo */
+label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; }
+input, select { width: 100%; padding: .6rem; border: 1px solid #9bb; border-radius: 5px; font: inherit; }
+
+/* os botões ocupam a linha inteira, lado a lado */
+.botoes { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; }
+
+button { padding: .6rem 1rem; border: 0; border-radius: 5px; cursor: pointer; background: #12606b; color: white; }
+button:hover { filter: brightness(1.2); } /* clareia ao passar o mouse */
+.btn-editar { background: #8a5a00; }   /* marrom = editar */
+.btn-excluir { background: #b3261e; }  /* vermelho = excluir */
+#btn-cancelar { background: #666; }
+.escondido { display: none; }          /* some da tela */
+
+#resumo { margin: .8rem 0; }
+
+/* card com uma faixa colorida na esquerda */
+.card { border: 1px solid #cdd; border-left: 6px solid #12606b; border-radius: 6px; padding: .8rem; overflow-wrap: anywhere; }
+.card.realizada { border-left-color: #2e7d32; } /* verde */
+.card.cancelada { border-left-color: #b3261e; } /* vermelho */
+.card button { margin: .6rem .4rem 0 0; }
